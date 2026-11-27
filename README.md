@@ -19,9 +19,18 @@ After confirming the subscription context in Azure Cloud Shell, I requested a po
 
 In the same subscription view, the number of noncompliant policy evaluations fell from **21 to 19**.
 
-### Evidence to add
+### Evidence
 
-The results above come from the lab record. Screenshots are pending review and redaction. The evidence set will include the before and after Azure Policy results and the saved Defender for Cloud settings.
+**Defender for Cloud notification settings**
+
+![Defender for Cloud email settings showing the Owner role, alert email enabled, and minimum severity set to High](az-ia-001-notification-settings.png)
+
+**Azure Policy baseline**
+
+![Azure Policy before reassessment showing both notification evaluations as Non-compliant and 21 noncompliant evaluations](az-ia-001-policy-before.png)
+
+- [Built-in policy definition](az-ia-001-policy-definition.png) — the Owner notification policy used the AuditIfNotExists effect.
+- [Reassessment command](az-ia-001-reassessment-command.png) — Cloud Shell requested the evaluation. The post-scan results in the table come from the lab record.
 
 ## Next assessment
 
