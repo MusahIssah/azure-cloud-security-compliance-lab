@@ -29,8 +29,12 @@ In the same subscription view, the number of noncompliant policy evaluations fel
 
 ![Azure Policy before reassessment showing both notification evaluations as Non-compliant and 21 noncompliant evaluations](az-ia-001-policy-before.png)
 
+**Azure Policy after reassessment**
+
+![Azure Policy after reassessment showing both targeted policies as Compliant and 19 noncompliant evaluations](az-ia-001-policy-after.png)
+
 - [Built-in policy definition](az-ia-001-policy-definition.png) — the Owner notification policy used the AuditIfNotExists effect.
-- [Reassessment command](az-ia-001-reassessment-command.png) — Cloud Shell requested the evaluation. The post-scan results in the table come from the lab record.
+- [Reassessment command](az-ia-001-reassessment-command.png) — Cloud Shell requested the evaluation. The screenshot above shows the resulting policy states.
 
 ## Next assessment
 
