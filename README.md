@@ -1,2 +1,28 @@
-# azure-cloud-security-compliance-lab
-Azure security compliance lab documenting Microsoft Defender for Cloud findings, remediation, and Azure Policy validation.
+# Azure Cloud Security Compliance Lab
+
+A personal Azure lab for assessing cloud security settings, documenting risk, applying targeted changes, and verifying the results. This case covers one Azure for Students subscription, Microsoft Defender for Cloud, and the Microsoft Cloud Security Benchmark through the Azure Policy assignment `ASC Default`.
+
+## AZ-IA-001 — High-severity security alert email
+
+**Status:** Configuration remediation validated through Azure Policy. Email delivery remains untested.
+
+The lab subscription's Defender for Cloud settings lacked a configured recipient role and enabled high-severity alert email. This gap could delay incident awareness if subscription owners miss time-sensitive alerts.
+
+In **Defender for Cloud → Environment settings → Email notifications**, I selected **Owner** as the recipient role, enabled alert email, and set the minimum severity to **High**. The portal confirmed the save. [Microsoft Defender for Cloud notification settings](https://learn.microsoft.com/en-us/azure/defender-for-cloud/configure-email-notifications)
+
+After confirming the subscription context in Azure Cloud Shell, I requested a policy reassessment using `az policy state trigger-scan --no-wait`. The refreshed Azure Policy results provided the validation.
+
+| Policy evaluation | Before | After |
+| --- | --- | --- |
+| Email notification for high severity alerts should be enabled | Non-compliant | Compliant |
+| Email notification to subscription owner for high severity alerts should be enabled | Non-compliant | Compliant |
+
+In the same subscription view, the number of noncompliant policy evaluations fell from **21 to 19**.
+
+### Evidence to add
+
+The results above come from the lab record. Screenshots are pending review and redaction. The evidence set will include the before and after Azure Policy results and the saved Defender for Cloud settings.
+
+## Next assessment
+
+**AZ-IA-002 — Subscription security-contact email** remains pending. The first step is to inspect the assigned policy conditions and compare them with the subscription's current security-contact settings.
